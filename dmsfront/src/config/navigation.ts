@@ -24,6 +24,14 @@ export const NAVIGATION_SECTIONS: NavSection[] = [
         href: '/dashboard',
         iconName: 'dashboard',
       },
+      {
+        id: 'reports',
+        label: 'Analysis & Reports',
+        labelSi: 'විශ්ලේෂණ සහ වාර්තා',
+        labelTa: 'பகுப்பாய்வு மற்றும் அறிக்கைகள்',
+        href: '/reports',
+        iconName: 'reports',
+      },
     ],
   },
   {
@@ -70,17 +78,17 @@ export const NAVIGATION_SECTIONS: NavSection[] = [
     ],
   },
   {
-    title: 'System & Reports',
-    titleSi: 'පද්ධතිය සහ වාර්තා',
-    titleTa: 'அமைப்பும் அறிக்கைகளும்',
+    title: 'Administration',
+    titleSi: 'පරිපාලනය',
+    titleTa: 'நிர்வாகம்',
     items: [
       {
-        id: 'reports',
-        label: 'Audit & Reports',
-        labelSi: 'විගණන සහ වාර්තා',
-        labelTa: 'தணிக்கை மற்றும் அறிக்கைகள்',
-        href: '/reports',
-        iconName: 'reports',
+        id: 'staff-directory',
+        label: 'Staff Directory',
+        labelSi: 'කාර්ය මණ්ඩල නාමාවලිය',
+        labelTa: 'பணியாளர் அடைவு',
+        href: '#',
+        iconName: 'staff',
       },
       {
         id: 'settings',
@@ -99,7 +107,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     pageTitle: 'Executive Dashboard',
     breadcrumbs: [
       { label: 'Home', href: '/dashboard' },
-      { label: 'Request Management', href: '/requests/all' },
+      { label: 'Overview', href: '/dashboard' },
       { label: 'Dashboard' },
     ],
   },
@@ -115,7 +123,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     pageTitle: 'My Requests',
     breadcrumbs: [
       { label: 'Home', href: '/dashboard' },
-      { label: 'Request Management', href: '/requests/mine' },
+      { label: 'Request Management', href: '/requests/all' },
       { label: 'My Requests' },
     ],
   },
@@ -123,7 +131,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     pageTitle: 'My Assignments',
     breadcrumbs: [
       { label: 'Home', href: '/dashboard' },
-      { label: 'Request Management', href: '/requests/assignments' },
+      { label: 'Request Management', href: '/requests/all' },
       { label: 'My Assignments' },
     ],
   },
@@ -131,21 +139,23 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     pageTitle: 'View All Requests',
     breadcrumbs: [
       { label: 'Home', href: '/dashboard' },
-      { label: 'Request Management', href: '/requests/all' },
+      { label: 'Request Management' },
       { label: 'View All Requests' },
     ],
   },
   '/reports': {
-    pageTitle: 'Reports',
+    pageTitle: 'Analysis & Reports',
     breadcrumbs: [
       { label: 'Home', href: '/dashboard' },
-      { label: 'Reports' },
+      { label: 'Overview', href: '/dashboard' },
+      { label: 'Analysis & Reports' },
     ],
   },
   '/settings': {
     pageTitle: 'Settings',
     breadcrumbs: [
       { label: 'Home', href: '/dashboard' },
+      { label: 'Administration' },
       { label: 'Settings' },
     ],
   },

@@ -10,6 +10,7 @@ export type NavIconName =
   | 'assignments'
   | 'view-all'
   | 'reports'
+  | 'staff'
   | 'settings';
 
 export interface NavItem {

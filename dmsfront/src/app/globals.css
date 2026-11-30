@@ -19,14 +19,15 @@
   --surface-muted: #f1f5f9;
   --surface-border: #e2e8f0;
 
-  /* Sidebar Tokens: Executive Deep Navy */
-  --sidebar-bg: #0b1329;
-  --sidebar-fg: #f8fafc;
-  --sidebar-muted: #94a3b8;
-  --sidebar-border: rgba(255, 255, 255, 0.08);
-  --sidebar-active-bg: rgba(0, 86, 145, 0.45);
-  --sidebar-active-fg: #ffffff;
-  --sidebar-hover-bg: rgba(255, 255, 255, 0.06);
+  /* Sidebar Tokens: Light Mode Default (matches DGI Red/Maroon theme) */
+  --sidebar-bg: #ffffff;
+  --sidebar-fg: #0f172a;
+  --sidebar-muted: #64748b;
+  --sidebar-border: #e2e8f0;
+  --sidebar-active-bg: #fef2f2;
+  --sidebar-active-fg: #881337;
+  --sidebar-active-accent: #881337;
+  --sidebar-hover-bg: #f8fafc;
 
   /* Header Tokens */
   --header-bg: rgba(255, 255, 255, 0.85);
@@ -60,6 +61,14 @@
   --surface-border: #334155;
   --header-bg: rgba(15, 23, 42, 0.85);
   --header-border: #1e293b;
+  --sidebar-bg: #0b1329;
+  --sidebar-fg: #f8fafc;
+  --sidebar-muted: #94a3b8;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-active-bg: rgba(136, 19, 55, 0.28);
+  --sidebar-active-fg: #fecdd3;
+  --sidebar-active-accent: #fb7185;
+  --sidebar-hover-bg: rgba(255, 255, 255, 0.06);
 }
 
 html.light {
@@ -71,6 +80,14 @@ html.light {
   --surface-border: #e2e8f0;
   --header-bg: rgba(255, 255, 255, 0.85);
   --header-border: #e2e8f0;
+  --sidebar-bg: #ffffff;
+  --sidebar-fg: #0f172a;
+  --sidebar-muted: #64748b;
+  --sidebar-border: #e2e8f0;
+  --sidebar-active-bg: #fef2f2;
+  --sidebar-active-fg: #881337;
+  --sidebar-active-accent: #881337;
+  --sidebar-hover-bg: #f8fafc;
 }
 
 @theme inline {
@@ -105,6 +122,14 @@ html.light {
     --surface-border: #334155;
     --header-bg: rgba(15, 23, 42, 0.85);
     --header-border: #1e293b;
+    --sidebar-bg: #0b1329;
+    --sidebar-fg: #f8fafc;
+    --sidebar-muted: #94a3b8;
+    --sidebar-border: rgba(255, 255, 255, 0.08);
+    --sidebar-active-bg: rgba(136, 19, 55, 0.28);
+    --sidebar-active-fg: #fecdd3;
+    --sidebar-active-accent: #fb7185;
+    --sidebar-hover-bg: rgba(255, 255, 255, 0.06);
   }
 }
 

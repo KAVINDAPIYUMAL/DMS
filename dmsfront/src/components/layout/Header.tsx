@@ -7,7 +7,6 @@ import { useAuth } from '@/providers/AuthProvider';
 import { useTheme } from '@/providers/ThemeProvider';
 import type { BreadcrumbItem } from '@/config/navigation';
 import {
-  SearchIcon,
   BellIcon,
   MenuIcon,
   CheckCircleIcon,
@@ -27,7 +26,7 @@ export function Header({
   pageTitle = 'Dashboard',
   breadcrumbs = [
     { label: 'Home', href: '/dashboard' },
-    { label: 'Request Management', href: '/requests/all' },
+    { label: 'Overview', href: '/dashboard' },
     { label: 'Dashboard' },
   ],
 }: HeaderProps) {
@@ -36,7 +35,6 @@ export function Header({
   const { isDark, toggleTheme, mounted } = useTheme();
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
 
   const profileRef = useRef<HTMLDivElement>(null);
   const notifRef = useRef<HTMLDivElement>(null);
@@ -123,29 +121,6 @@ export function Header({
             </React.Fragment>
           ))}
         </nav>
-      </div>
-
-      {/* Center: Global Search Bar */}
-      <div className="hidden md:flex items-center flex-1 max-w-md mx-6">
-        <div className="relative w-full">
-          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-            <SearchIcon className="w-4 h-4" />
-          </div>
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={getLabel(
-              'Search reference #, title or category...',
-              'යොමු අංකය, මාතෘකාව හෝ වර්ගය සොයන්න...',
-              'குறிப்பு எண், தலைப்பு அல்லது வகையைத் தேடுங்கள்...'
-            )}
-            className="w-full pl-9 pr-12 py-1.5 text-xs rounded-xl bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500 transition-all"
-          />
-          <kbd className="absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-mono text-slate-400 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded shadow-2xs">
-            ⌘K
-          </kbd>
-        </div>
       </div>
 
       {/* Right Actions: Trilingual Toggle + Theme + Notifications + User Menu */}
@@ -277,6 +252,7 @@ export function Header({
               <div className="pt-2 px-4 border-t border-slate-100 dark:border-slate-800 text-center">
                 <Link
                   href="/requests/assignments"
+                  onClick={() => setIsNotificationsOpen(false)}
                   className="text-xs font-medium text-sky-600 dark:text-sky-400 hover:underline"
                 >
                   {getLabel('View all 12 assignments →', 'සියලු පැවරුම් 12 බලන්න →', 'அனைத்தையும் காண்க →')}
@@ -327,12 +303,14 @@ export function Header({
               <div className="py-1 text-xs">
                 <Link
                   href="/profile"
+                  onClick={() => setIsProfileMenuOpen(false)}
                   className="flex items-center px-4 py-2 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
                 >
                   {getLabel('Edit Profile', 'පැතිකඩ සංස්කරණය', 'சுயவிவரத்தைத் திருத்து')}
                 </Link>
                 <Link
                   href="/requests/assignments"
+                  onClick={() => setIsProfileMenuOpen(false)}
                   className="flex items-center justify-between px-4 py-2 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
                 >
                   <span>{getLabel('My Assignments', 'මගේ පැවරුම්', 'எனது பணிகள்')}</span>
@@ -342,6 +320,7 @@ export function Header({
                 </Link>
                 <Link
                   href="/settings"
+                  onClick={() => setIsProfileMenuOpen(false)}
                   className="flex items-center px-4 py-2 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
                 >
                   {getLabel('Preferences', 'මනාපයන්', 'விருப்பங்கள்')}
