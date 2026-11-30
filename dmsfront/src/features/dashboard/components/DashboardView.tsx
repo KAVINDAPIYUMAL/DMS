@@ -3,25 +3,31 @@
 import React from 'react';
 import Link from 'next/link';
 import { useLanguage } from '@/providers/LanguageProvider';
-import { useAuth } from '@/providers/AuthProvider';
 import { useDashboard } from '@/features/dashboard/hooks/useDashboard';
 import {
   SubmitRequestIcon,
   MyRequestsIcon,
   AssignmentsIcon,
   ViewAllIcon,
+  SearchIcon,
+  DownloadIcon,
+  PlusIcon,
+  ReportsIcon,
+  ClockIcon,
+  CheckCircleIcon,
+  ExclamationTriangleIcon,
   LoadingSpinner,
   ErrorBanner,
 } from '@/components/ui';
 
 export function DashboardView() {
   const { getLabel } = useLanguage();
-  const { user } = useAuth();
   const { summary, recentTasks, isLoading, error, refetch } = useDashboard();
-  const userName = user?.name || 'User';
 
   const activeCount = summary?.activeRequests ?? 5;
   const pendingCount = summary?.pendingAssignments ?? 12;
+  const completedCount = summary?.completedThisMonth ?? 34;
+  const overdueCount = summary?.overdueItems ?? 3;
 
   const actionCards = [
     {
@@ -82,33 +88,104 @@ export function DashboardView() {
     },
   ];
 
+  const kpiCards = [
+    {
+      id: 'active-requests',
+      label: getLabel('Active Requests', 'ක්‍රියාකාරී ඉල්ලීම්', 'செயலில் உள்ள கோரிக்கைகள்'),
+      value: activeCount,
+      subtext: getLabel('Active tracking pool', 'සක්‍රීය ලුහුබැඳීම්', 'செயலில் உள்ளவை'),
+      subtextClass: 'text-emerald-600 dark:text-emerald-400',
+      icon: <ReportsIcon className="w-5 h-5 text-slate-500 dark:text-slate-300" />,
+      iconBoxClass: 'bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700',
+    },
+    {
+      id: 'pending-assignments',
+      label: getLabel('Pending Assignments', 'පොරොත්තු පැවරුම්', 'நிலுவை பணிகள்'),
+      value: pendingCount,
+      subtext: getLabel('Awaiting your review', 'සමාලෝචනය අපේක්ෂාවෙන්', 'மதிப்பாய்விற்காக காத்திருக்கிறது'),
+      subtextClass: 'text-emerald-600 dark:text-emerald-400',
+      icon: <ClockIcon className="w-5 h-5 text-slate-500 dark:text-slate-300" />,
+      iconBoxClass: 'bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700',
+    },
+    {
+      id: 'overdue-items',
+      label: getLabel('Overdue SLA Items', 'කාලසීමාව ඉක්මවූ', 'காலாவதியானவை'),
+      value: overdueCount,
+      subtext: getLabel('Requires Immediate Action', 'ක්ෂණික පියවර අවශ්‍යයි', 'உடனடி நடவடிக்கை தேவை'),
+      subtextClass: 'text-rose-600 dark:text-rose-400',
+      icon: <ExclamationTriangleIcon className="w-5 h-5 text-rose-600 dark:text-rose-400" />,
+      iconBoxClass: 'bg-rose-50 dark:bg-rose-950/60 border border-rose-200/80 dark:border-rose-800/60',
+    },
+    {
+      id: 'completed-month',
+      label: getLabel('Completed This Month', 'මෙම මස සම්පූර්ණ කළ', 'இந்த மாதம் முடிந்தவை'),
+      value: completedCount,
+      subtext: getLabel('Officially Endorsed', 'නිල වශයෙන් අනුමතයි', 'அதிகாரப்பூர்வமாக அங்கீகரிக்கப்பட்டது'),
+      subtextClass: 'text-slate-500 dark:text-slate-400',
+      icon: <CheckCircleIcon className="w-5 h-5 text-slate-500 dark:text-slate-300" />,
+      iconBoxClass: 'bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700',
+    },
+  ];
+
   return (
-    <div className="space-y-8 animate-in fade-in duration-200">
-      {/* Welcome Hero Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[var(--sidebar-bg)] via-[#0d1d3d] to-[var(--slt-primary)] p-6 sm:p-8 text-white shadow-xl border border-white/10">
-        <div className="relative z-10 max-w-2xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-sky-300 mb-3 backdrop-blur-xs">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-            Department of Government Information • Sri Lanka
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-2">
+    <div className="space-y-6 animate-in fade-in duration-200">
+      {/* Top Executive Header Section (aligned with sample UI) */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-1">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-wider text-[#881337] dark:text-rose-400 mb-1">
             {getLabel(
-              'Document Tracking & Workflow Dashboard',
-              'ලේඛන ලුහුබැඳීමේ සහ කාර්ය ප්‍රවාහ ප්‍රධාන පුවරුව',
-              'ஆவண கண்காணிப்பு மற்றும் பணிப்பாய்வு டாஷ்போர்டு'
+              'Department of Government Information • Sri Lanka',
+              'රජයේ ප්‍රවෘත්ති දෙපාර්තමේන්තුව • ශ්‍රී ලංකාව',
+              'அரச தகவல் திணைக்களம் • இலங்கை'
             )}
-          </h1>
-          <p className="text-sm text-slate-300 leading-relaxed">
+          </p>
+          <div className="flex items-center gap-3 flex-wrap">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
+              {getLabel(
+                'Document Tracking & Workflow Dashboard',
+                'ලේඛන ලුහුබැඳීමේ සහ කාර්ය ප්‍රවාහ ප්‍රධාන පුවරුව',
+                'ஆவண கண்காணிப்பு மற்றும் பணிப்பாய்வு டாஷ்போர்டு'
+              )}
+            </h1>
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/90 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/70">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              Live Portal
+            </span>
+          </div>
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1.5">
             {getLabel(
-              `Welcome, ${userName}. You have ${pendingCount} assignments awaiting review and ${activeCount} outbound workflows currently active.`,
-              `ආයුබෝවන්, ${userName}. ඔබේ සමාලෝචනය අපේක්ෂාවෙන් පැවරුම් ${pendingCount}ක් සහ ක්‍රියාකාරී ඉල්ලීම් ${activeCount}ක් ඇත.`,
-              `வணக்கம், ${userName}. உங்களிடம் ${pendingCount} நிலுவையிலுள்ள பணிகளும் ${activeCount} செயல்பாட்டிலுள்ள கோரிக்கைகளும் உள்ளன.`
+              'Track incoming government correspondence, route departmental approvals, monitor turnaround SLAs, and audit official document workflows.',
+              'ලැබෙන රාජ්‍ය ලිපිගනුදෙනු ලුහුබඳින්න, දෙපාර්තමේන්තු අනුමත කිරීම් යොමු කරන්න, කාලසීමා නිරීක්ෂණය කරන්න, සහ නිල ලේඛන කාර්ය ප්‍රවාහ විගණනය කරන්න.',
+              'வரும் அரச கடிதப் பரிமாற்றங்களைக் கண்காணித்து, திணைக்கள ஒப்புதல்களை வழிநடத்தி, கால அளவுகளையும் ஆவண பணிப்பாய்வுகளையும் நிர்வகிக்கவும்.'
             )}
           </p>
         </div>
 
-        <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-radial from-sky-400/10 to-transparent pointer-events-none" />
-        <div className="absolute -right-12 -bottom-12 w-48 h-48 rounded-full bg-sky-500/10 blur-2xl pointer-events-none" />
+        <div className="flex items-center gap-2.5 flex-wrap">
+          <button
+            type="button"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
+          >
+            <SearchIcon className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
+            <span>{getLabel('Quick Ref Lookup', 'ක්ෂණික යොමු සෙවීම', 'விரைவு குறிப்பு தேடல்')}</span>
+          </button>
+
+          <button
+            type="button"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
+          >
+            <DownloadIcon className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
+            <span>{getLabel('Export Register', 'ලේඛනය බාගන්න', 'பதிவேட்டை ஏற்றுமதி செய்')}</span>
+          </button>
+
+          <Link
+            href="/requests/new"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#7f1d1d] hover:bg-[#691616] dark:bg-[#881337] dark:hover:bg-[#700f2b] text-white text-xs font-bold shadow-xs hover:shadow transition-all"
+          >
+            <PlusIcon className="w-3.5 h-3.5" />
+            <span>{getLabel('Submit New Request', 'නව ඉල්ලීමක් ඉදිරිපත් කරන්න', 'புதிய கோரிக்கை சமர்ப்பிக்கவும்')}</span>
+          </Link>
+        </div>
       </div>
 
       {/* 4 Core Action Hub */}
@@ -153,6 +230,32 @@ export function DashboardView() {
             </Link>
           ))}
         </div>
+      </div>
+
+      {/* KPI Summary Cards Section */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {kpiCards.map((kpi) => (
+          <div
+            key={kpi.id}
+            className="p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center justify-between gap-4"
+          >
+            <div className="min-w-0">
+              <p className="text-xs font-medium text-slate-500 dark:text-slate-400 truncate">
+                {kpi.label}
+              </p>
+              <p className="text-2xl font-extrabold text-slate-900 dark:text-slate-100 mt-1 tracking-tight">
+                {kpi.value}
+              </p>
+              <p className={`text-[11px] font-semibold mt-1.5 ${kpi.subtextClass}`}>
+                {kpi.subtext}
+              </p>
+            </div>
+
+            <div className={`w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 ${kpi.iconBoxClass}`}>
+              {kpi.icon}
+            </div>
+          </div>
+        ))}
       </div>
 
       {error && <ErrorBanner message={error} onRetry={refetch} />}
